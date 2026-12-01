@@ -9,14 +9,10 @@ Item {
     property color primaryColor: backend.dashboardLightColor
     property color haloColor: backend.dashboardLightColor
     property int ledBrightness: backend.dashboardLightBrightness
-    property var haloColorOptions: [
-        "#2d5fff", "#00b4ff", "#00c853", "#76d600",
-        "#ffc400", "#ff7a00", "#ff2d3d", "#ff2d95",
-        "#b030ff", "#00a35c"
-    ]
+    property var haloColorOptions: ["#2d5fff", "#00b4ff", "#00c853", "#76d600", "#ffc400", "#ff7a00", "#ff2d3d", "#ff2d95", "#b030ff", "#00a35c"]
 
     Component.onCompleted: {
-        backend.setDashboardLightColor(haloColor.toString())
+        backend.setDashboardLightColor(haloColor.toString());
     }
     onHaloColorChanged: backend.setDashboardLightColor(haloColor.toString())
 
@@ -33,7 +29,10 @@ Item {
         anchors.fill: parent
         z: 1
 
-        transform: Translate { x: 150; y: -80 }
+        transform: Translate {
+            x: 150
+            y: -80
+        }
 
         readonly property real haloWidth: Math.min(parent.width, parent.height * 1.5) * 0.50
         readonly property real haloHeight: parent.height * 0.05
@@ -143,10 +142,8 @@ Item {
                             height: 42
                             radius: width / 2
                             color: colorOption.modelData
-                            border.width: dashboardLightPage.haloColor.toString()
-                                          === colorOption.modelData ? 3 : 1
-                            border.color: dashboardLightPage.haloColor.toString()
-                                          === colorOption.modelData ? "#ffffff" : "#59616c"
+                            border.width: dashboardLightPage.haloColor.toString() === colorOption.modelData ? 3 : 1
+                            border.color: dashboardLightPage.haloColor.toString() === colorOption.modelData ? "#ffffff" : "#59616c"
                         }
 
                         TapHandler {
@@ -186,8 +183,7 @@ Item {
                 value: dashboardLightPage.ledBrightness
                 enabled: backend.ledsAvailable
                 background: Rectangle {
-                    x: brightnessSlider.leftPadding
-                       + (brightnessSlider.availableWidth - width) / 2
+                    x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
                     y: brightnessSlider.topPadding
                     width: 3
                     height: brightnessSlider.availableHeight
@@ -195,11 +191,8 @@ Item {
                     color: "#3a424d"
                 }
                 handle: Rectangle {
-                    x: brightnessSlider.leftPadding
-                       + (brightnessSlider.availableWidth - width) / 2
-                    y: brightnessSlider.topPadding
-                       + brightnessSlider.visualPosition
-                       * (brightnessSlider.availableHeight - height)
+                    x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
+                    y: brightnessSlider.topPadding + brightnessSlider.visualPosition * (brightnessSlider.availableHeight - height)
                     width: 40
                     height: 28
                     radius: 8
@@ -208,7 +201,7 @@ Item {
                     border.color: "#ffffff"
                 }
                 onMoved: {
-                    backend.setDashboardLightBrightness(Math.round(value))
+                    backend.setDashboardLightBrightness(Math.round(value));
                 }
             }
         }

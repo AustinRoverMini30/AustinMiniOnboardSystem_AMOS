@@ -17,119 +17,118 @@ Item {
     readonly property int edgesToCenterFillDurationMs: 6000
     readonly property real gaugeFillBeamWidth: 1 / gaugeFillCycleCount
     property var animationOptions: [
-        { label: "→", mode: 0 },
-        { label: "←→", mode: 1 },
-        { label: "→←", mode: 2 },
-        { label: "Futuriste", mode: 3 },
-        { label: "Remplissage", mode: 4 },
-        { label: "Ext.-centre +", mode: 5 }
+        {
+            label: "→",
+            mode: 0
+        },
+        {
+            label: "←→",
+            mode: 1
+        },
+        {
+            label: "→←",
+            mode: 2
+        },
+        {
+            label: "Futuriste",
+            mode: 3
+        },
+        {
+            label: "Remplissage",
+            mode: 4
+        },
+        {
+            label: "Ext.-centre +",
+            mode: 5
+        }
     ]
     readonly property real futuristicProgress: Math.pow(colorCyclePhase, 3)
-    readonly property real futuristicFlashOpacity: colorCyclePhase >= 1
-                                                    ? 1
-                                                    : (Math.sin(2 * Math.PI
-                                                        * (colorCyclePhase
-                                                           + 8 * colorCyclePhase
-                                                           * colorCyclePhase)) > 0 ? 1 : 0)
+    readonly property real futuristicFlashOpacity: colorCyclePhase >= 1 ? 1 : (Math.sin(2 * Math.PI * (colorCyclePhase + 8 * colorCyclePhase * colorCyclePhase)) > 0 ? 1 : 0)
 
     function firstLightPosition(mode, phase) {
         if (mode === 0)
-            return -0.2 + phase * 1.4
+            return -0.2 + phase * 1.4;
         if (mode === 4)
-            return gaugeFillState(phase).sweepProgress
+            return gaugeFillState(phase).sweepProgress;
         if (mode === 5) {
-            const fillProgress = Math.max(0, (phase - 0.5) * 2)
-            return phase < 0.5 ? phase : 0.5 - fillProgress / 2
+            const fillProgress = Math.max(0, (phase - 0.5) * 2);
+            return phase < 0.5 ? phase : 0.5 - fillProgress / 2;
         }
-        const distanceFromCenter = Math.max(
-            0,
-            mode === 1 ? -0.2 + phase * 1.4 : 1.2 - phase * 1.4
-        )
-        return 0.5 - distanceFromCenter
+        const distanceFromCenter = Math.max(0, mode === 1 ? -0.2 + phase * 1.4 : 1.2 - phase * 1.4);
+        return 0.5 - distanceFromCenter;
     }
 
     function secondLightPosition(mode, phase) {
         if (mode === 0)
-            return -0.2 + phase * 1.4
+            return -0.2 + phase * 1.4;
         if (mode === 5) {
-            const fillProgress = Math.max(0, (phase - 0.5) * 2)
-            return phase < 0.5 ? 1 - phase : 0.5 + fillProgress / 2
+            const fillProgress = Math.max(0, (phase - 0.5) * 2);
+            return phase < 0.5 ? 1 - phase : 0.5 + fillProgress / 2;
         }
-        const distanceFromCenter = Math.max(
-            0,
-            mode === 1 ? -0.2 + phase * 1.4 : 1.2 - phase * 1.4
-        )
-        return 0.5 + distanceFromCenter
+        const distanceFromCenter = Math.max(0, mode === 1 ? -0.2 + phase * 1.4 : 1.2 - phase * 1.4);
+        return 0.5 + distanceFromCenter;
     }
 
     function smoothStep(start, end, value) {
-        const t = Math.max(0, Math.min(1, (value - start) / (end - start)))
-        return t * t * (3 - 2 * t)
+        const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+        return t * t * (3 - 2 * t);
     }
 
     function gaugeFillState(phase) {
-        const cycleCount = dashboardLightAnimation.gaugeFillCycleCount
-        const totalProgress = Math.max(0, Math.min(1, phase)) * cycleCount
-        const completedCycles = Math.min(cycleCount, Math.floor(totalProgress + 1e-9))
+        const cycleCount = dashboardLightAnimation.gaugeFillCycleCount;
+        const totalProgress = Math.max(0, Math.min(1, phase)) * cycleCount;
+        const completedCycles = Math.min(cycleCount, Math.floor(totalProgress + 1e-9));
         return {
             completedCycles: completedCycles,
             sweepProgress: Math.max(0, totalProgress - completedCycles)
-        }
+        };
     }
 
     function lightOpacity(mode, phase) {
         if (mode === 5)
-            return phase >= 0.5 ? 1 - smoothStep(0.98, 1, phase) : 1
+            return phase >= 0.5 ? 1 - smoothStep(0.98, 1, phase) : 1;
 
         if (mode === 0 || mode === 4) {
-            const position = firstLightPosition(mode, phase)
-            return smoothStep(-0.2, 0, position)
-                   * (1 - smoothStep(1, 1.2, position))
+            const position = firstLightPosition(mode, phase);
+            return smoothStep(-0.2, 0, position) * (1 - smoothStep(1, 1.2, position));
         }
 
-        const distanceFromCenter = mode === 1
-                                   ? -0.2 + phase * 1.4
-                                   : 1.2 - phase * 1.4
+        const distanceFromCenter = mode === 1 ? -0.2 + phase * 1.4 : 1.2 - phase * 1.4;
         if (mode === 1) {
-            return smoothStep(-0.2, 0, distanceFromCenter)
-                   * (1 - smoothStep(1, 1.2, distanceFromCenter))
+            return smoothStep(-0.2, 0, distanceFromCenter) * (1 - smoothStep(1, 1.2, distanceFromCenter));
         }
-        return smoothStep(1.2, 1, distanceFromCenter)
-               * (1 - smoothStep(0, -0.2, distanceFromCenter))
+        return smoothStep(1.2, 1, distanceFromCenter) * (1 - smoothStep(0, -0.2, distanceFromCenter));
     }
 
     Component.onCompleted: {
-        backend.setDashboardLightPreviewBrightness(ledBrightness)
-        backend.setLedAnimationPreview(previewActive)
+        backend.setDashboardLightPreviewBrightness(ledBrightness);
+        backend.setLedAnimationPreview(previewActive);
     }
 
     onPreviewActiveChanged: backend.setLedAnimationPreview(previewActive)
     onAnimationModeChanged: {
-        colorCyclePhase = 0
-        const selectedIndex = animationOptions.findIndex(
-            option => option.mode === animationMode
-        )
+        colorCyclePhase = 0;
+        const selectedIndex = animationOptions.findIndex(option => option.mode === animationMode);
         if (selectedIndex >= 0 && animationSelector.currentIndex !== selectedIndex)
-            animationSelector.currentIndex = selectedIndex
+            animationSelector.currentIndex = selectedIndex;
     }
 
     function selectAnimationPage(index) {
         if (index >= 0 && index < animationOptions.length) {
-            const mode = animationOptions[index].mode
+            const mode = animationOptions[index].mode;
             if (mode !== backend.dashboardLightAnimationMode)
-                backend.setDashboardLightAnimation(mode)
+                backend.setDashboardLightAnimation(mode);
         }
     }
 
     function animationIndexForMode(mode) {
-        const index = animationOptions.findIndex(option => option.mode === mode)
-        return index >= 0 ? index : 0
+        const index = animationOptions.findIndex(option => option.mode === mode);
+        return index >= 0 ? index : 0;
     }
 
     function animationOptionAtOffset(index, offset) {
-        const optionIndex = (index + offset + animationOptions.length)
-                            % animationOptions.length
-        return animationOptions[optionIndex]
+        const optionIndex = (index + offset + animationOptions.length) % animationOptions.length;
+        return animationOptions[optionIndex];
     }
 
     NumberAnimation on colorCyclePhase {
@@ -137,8 +136,7 @@ Item {
         to: 1
         duration: 5000
         loops: Animation.Infinite
-        running: dashboardLightAnimation.previewActive
-                 && dashboardLightAnimation.animationMode < 3
+        running: dashboardLightAnimation.previewActive && dashboardLightAnimation.animationMode < 3
     }
 
     NumberAnimation {
@@ -146,13 +144,8 @@ Item {
         property: "colorCyclePhase"
         from: 0
         to: 1
-        duration: dashboardLightAnimation.animationMode === 4
-                  ? dashboardLightAnimation.gaugeFillDurationMs
-                  : dashboardLightAnimation.animationMode === 5
-                    ? dashboardLightAnimation.edgesToCenterFillDurationMs
-                    : 5000
-        running: dashboardLightAnimation.previewActive
-                 && dashboardLightAnimation.animationMode >= 3
+        duration: dashboardLightAnimation.animationMode === 4 ? dashboardLightAnimation.gaugeFillDurationMs : dashboardLightAnimation.animationMode === 5 ? dashboardLightAnimation.edgesToCenterFillDurationMs : 5000
+        running: dashboardLightAnimation.previewActive && dashboardLightAnimation.animationMode >= 3
     }
 
     Item {
@@ -178,7 +171,10 @@ Item {
         anchors.fill: parent
         z: 1
 
-        transform: Translate { x: 150; y: -80 }
+        transform: Translate {
+            x: 150
+            y: -80
+        }
 
         readonly property real haloWidth: Math.min(parent.width, parent.height * 1.5) * 0.50
         readonly property real haloHeight: parent.height * 0.05
@@ -240,8 +236,7 @@ Item {
             id: futuristicFillSource
             x: lampRectangle.x
             y: lampRectangle.y - 4
-            width: Math.max(1, lampRectangle.width
-                            * dashboardLightAnimation.futuristicProgress)
+            width: Math.max(1, lampRectangle.width * dashboardLightAnimation.futuristicProgress)
             height: lampRectangle.height + 26
             radius: height / 2
             color: haloColor
@@ -264,11 +259,7 @@ Item {
             id: gaugeFillSource
             anchors.right: lampRectangle.right
             y: lampRectangle.y - 4
-            width: lampRectangle.width
-                   * dashboardLightAnimation.gaugeFillState(
-                       dashboardLightAnimation.colorCyclePhase
-                   ).completedCycles
-                   * dashboardLightAnimation.gaugeFillBeamWidth
+            width: lampRectangle.width * dashboardLightAnimation.gaugeFillState(dashboardLightAnimation.colorCyclePhase).completedCycles * dashboardLightAnimation.gaugeFillBeamWidth
             height: lampRectangle.height + 26
             radius: height / 2
             color: haloColor
@@ -290,11 +281,7 @@ Item {
             id: centerFillSource
             anchors.horizontalCenter: lampRectangle.horizontalCenter
             y: lampRectangle.y - 4
-            width: lampRectangle.width
-                   * Math.max(
-                       0,
-                       Math.min(1, (dashboardLightAnimation.colorCyclePhase - 0.5) * 2)
-                   )
+            width: lampRectangle.width * Math.max(0, Math.min(1, (dashboardLightAnimation.colorCyclePhase - 0.5) * 2))
             height: lampRectangle.height + 26
             radius: height / 2
             color: haloColor
@@ -305,8 +292,7 @@ Item {
         MultiEffect {
             anchors.fill: centerFillSource
             source: centerFillSource
-            visible: dashboardLightAnimation.animationMode === 5
-                     && dashboardLightAnimation.colorCyclePhase > 0.5
+            visible: dashboardLightAnimation.animationMode === 5 && dashboardLightAnimation.colorCyclePhase > 0.5
             autoPaddingEnabled: true
             blurEnabled: true
             blurMax: 100
@@ -315,25 +301,9 @@ Item {
 
         Rectangle {
             id: glowSpotLeftSource
-            x: dashboardLightAnimation.animationMode === 4
-               || dashboardLightAnimation.animationMode === 5
-               ? lampRectangle.x
-                 + dashboardLightAnimation.firstLightPosition(
-                     dashboardLightAnimation.animationMode,
-                     dashboardLightAnimation.colorCyclePhase
-                 ) * lampRectangle.width - width / 2
-               : lampRectangle.x
-                 + dashboardLightAnimation.firstLightPosition(
-                     dashboardLightAnimation.animationMode,
-                     dashboardLightAnimation.colorCyclePhase
-                 ) * (lampRectangle.width - width)
+            x: dashboardLightAnimation.animationMode === 4 || dashboardLightAnimation.animationMode === 5 ? lampRectangle.x + dashboardLightAnimation.firstLightPosition(dashboardLightAnimation.animationMode, dashboardLightAnimation.colorCyclePhase) * lampRectangle.width - width / 2 : lampRectangle.x + dashboardLightAnimation.firstLightPosition(dashboardLightAnimation.animationMode, dashboardLightAnimation.colorCyclePhase) * (lampRectangle.width - width)
             y: lampRectangle.y - 4
-            width: lampRectangle.width
-                   * (dashboardLightAnimation.animationMode === 4
-                      ? dashboardLightAnimation.gaugeFillBeamWidth
-                      : dashboardLightAnimation.animationMode === 5
-                        && dashboardLightAnimation.colorCyclePhase >= 0.5
-                        ? 0.04 : 0.12)
+            width: lampRectangle.width * (dashboardLightAnimation.animationMode === 4 ? dashboardLightAnimation.gaugeFillBeamWidth : dashboardLightAnimation.animationMode === 5 && dashboardLightAnimation.colorCyclePhase >= 0.5 ? 0.04 : 0.12)
             height: lampRectangle.height + 26
             radius: height / 2
             color: Qt.rgba(haloColor.r, haloColor.g, haloColor.b, 0.85)
@@ -345,10 +315,7 @@ Item {
             anchors.fill: glowSpotLeftSource
             source: glowSpotLeftSource
             visible: dashboardLightAnimation.animationMode !== 3
-            opacity: dashboardLightAnimation.lightOpacity(
-                         dashboardLightAnimation.animationMode,
-                         dashboardLightAnimation.colorCyclePhase
-                     )
+            opacity: dashboardLightAnimation.lightOpacity(dashboardLightAnimation.animationMode, dashboardLightAnimation.colorCyclePhase)
             autoPaddingEnabled: true
             blurEnabled: true
             blurMax: 100
@@ -357,22 +324,9 @@ Item {
 
         Rectangle {
             id: glowSpotRightSource
-            x: dashboardLightAnimation.animationMode === 5
-               ? lampRectangle.x
-                 + dashboardLightAnimation.secondLightPosition(
-                     dashboardLightAnimation.animationMode,
-                     dashboardLightAnimation.colorCyclePhase
-                 ) * lampRectangle.width - width / 2
-               : lampRectangle.x
-                 + dashboardLightAnimation.secondLightPosition(
-                     dashboardLightAnimation.animationMode,
-                     dashboardLightAnimation.colorCyclePhase
-                 ) * (lampRectangle.width - width)
+            x: dashboardLightAnimation.animationMode === 5 ? lampRectangle.x + dashboardLightAnimation.secondLightPosition(dashboardLightAnimation.animationMode, dashboardLightAnimation.colorCyclePhase) * lampRectangle.width - width / 2 : lampRectangle.x + dashboardLightAnimation.secondLightPosition(dashboardLightAnimation.animationMode, dashboardLightAnimation.colorCyclePhase) * (lampRectangle.width - width)
             y: lampRectangle.y - 4
-            width: lampRectangle.width
-                   * (dashboardLightAnimation.animationMode === 5
-                      && dashboardLightAnimation.colorCyclePhase >= 0.5
-                      ? 0.04 : 0.12)
+            width: lampRectangle.width * (dashboardLightAnimation.animationMode === 5 && dashboardLightAnimation.colorCyclePhase >= 0.5 ? 0.04 : 0.12)
             height: lampRectangle.height + 26
             radius: height / 2
             color: Qt.rgba(haloColor.r, haloColor.g, haloColor.b, 0.85)
@@ -383,13 +337,8 @@ Item {
         MultiEffect {
             anchors.fill: glowSpotRightSource
             source: glowSpotRightSource
-            visible: dashboardLightAnimation.animationMode !== 0
-                     && dashboardLightAnimation.animationMode !== 3
-                     && dashboardLightAnimation.animationMode !== 4
-            opacity: dashboardLightAnimation.lightOpacity(
-                         dashboardLightAnimation.animationMode,
-                         dashboardLightAnimation.colorCyclePhase
-                     )
+            visible: dashboardLightAnimation.animationMode !== 0 && dashboardLightAnimation.animationMode !== 3 && dashboardLightAnimation.animationMode !== 4
+            opacity: dashboardLightAnimation.lightOpacity(dashboardLightAnimation.animationMode, dashboardLightAnimation.colorCyclePhase)
             autoPaddingEnabled: true
             blurEnabled: true
             blurMax: 100
@@ -498,12 +447,8 @@ Item {
             width: 220
             height: 64
             clip: true
-            currentIndex: dashboardLightAnimation.animationIndexForMode(
-                              dashboardLightAnimation.animationMode
-                          )
-            onCurrentIndexChanged: dashboardLightAnimation.selectAnimationPage(
-                                       currentIndex
-                                   )
+            currentIndex: dashboardLightAnimation.animationIndexForMode(dashboardLightAnimation.animationMode)
+            onCurrentIndexChanged: dashboardLightAnimation.selectAnimationPage(currentIndex)
 
             Repeater {
                 model: dashboardLightAnimation.animationOptions
@@ -523,8 +468,14 @@ Item {
                         height: animationSelector.height - 10
                         radius: 8
                         gradient: Gradient {
-                            GradientStop { position: 0; color: "#46515e" }
-                            GradientStop { position: 1; color: "#171b20" }
+                            GradientStop {
+                                position: 0
+                                color: "#46515e"
+                            }
+                            GradientStop {
+                                position: 1
+                                color: "#171b20"
+                            }
                         }
                         border.width: 2
                         border.color: dashboardLightAnimation.haloColor
@@ -585,8 +536,7 @@ Item {
                 value: dashboardLightAnimation.ledBrightness
                 enabled: backend.ledsAvailable
                 background: Rectangle {
-                    x: brightnessSlider.leftPadding
-                       + (brightnessSlider.availableWidth - width) / 2
+                    x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
                     y: brightnessSlider.topPadding
                     width: 3
                     height: brightnessSlider.availableHeight
@@ -594,11 +544,8 @@ Item {
                     color: "#3a424d"
                 }
                 handle: Rectangle {
-                    x: brightnessSlider.leftPadding
-                       + (brightnessSlider.availableWidth - width) / 2
-                    y: brightnessSlider.topPadding
-                       + brightnessSlider.visualPosition
-                       * (brightnessSlider.availableHeight - height)
+                    x: brightnessSlider.leftPadding + (brightnessSlider.availableWidth - width) / 2
+                    y: brightnessSlider.topPadding + brightnessSlider.visualPosition * (brightnessSlider.availableHeight - height)
                     width: 40
                     height: 28
                     radius: 8
@@ -607,10 +554,8 @@ Item {
                     border.color: "#ffffff"
                 }
                 onMoved: {
-                    dashboardLightAnimation.ledBrightness = Math.round(value)
-                    backend.setDashboardLightPreviewBrightness(
-                        dashboardLightAnimation.ledBrightness
-                    )
+                    dashboardLightAnimation.ledBrightness = Math.round(value);
+                    backend.setDashboardLightPreviewBrightness(dashboardLightAnimation.ledBrightness);
                 }
             }
         }

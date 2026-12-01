@@ -60,7 +60,6 @@ ApplicationWindow {
         DashboardLightAnimation {
             primaryColor: root.primaryColor
         }
-
     }
 
     BluetoothPage {
@@ -234,16 +233,16 @@ ApplicationWindow {
 
         onVisibleChanged: {
             if (drivesLedStartupAnimation) {
-                backend.setLedStartupAnimation(visible)
+                backend.setLedStartupAnimation(visible);
                 if (!visible)
-                    drivesLedStartupAnimation = false
+                    drivesLedStartupAnimation = false;
             }
         }
 
         onPlaybackFinished: {
             if (drivesLedStartupAnimation) {
-                backend.setLedStartupAnimation(false)
-                drivesLedStartupAnimation = false
+                backend.setLedStartupAnimation(false);
+                drivesLedStartupAnimation = false;
             }
         }
     }
@@ -257,16 +256,16 @@ ApplicationWindow {
 
         onVisibleChanged: {
             if (drivesLedStartupAnimation) {
-                backend.setLedStartupAnimation(visible)
+                backend.setLedStartupAnimation(visible);
                 if (!visible)
-                    drivesLedStartupAnimation = false
+                    drivesLedStartupAnimation = false;
             }
         }
 
         onPlaybackFinished: {
             if (drivesLedStartupAnimation) {
-                backend.setLedStartupAnimation(false)
-                drivesLedStartupAnimation = false
+                backend.setLedStartupAnimation(false);
+                drivesLedStartupAnimation = false;
             }
         }
 
@@ -276,14 +275,14 @@ ApplicationWindow {
             else
                 start();
             if (backend.bootVideoUrl.toString() === "") {
-                return
+                return;
             }
             if (backend.kioskAtStartup) {
-                kioskOverlay.drivesLedStartupAnimation = true
-                kioskOverlay.start()
+                kioskOverlay.drivesLedStartupAnimation = true;
+                kioskOverlay.start();
             } else {
-                drivesLedStartupAnimation = true
-                start()
+                drivesLedStartupAnimation = true;
+                start();
             }
         }
     }

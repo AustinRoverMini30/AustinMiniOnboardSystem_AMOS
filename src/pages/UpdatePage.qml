@@ -113,9 +113,7 @@ Item {
                 font.pixelSize: 13
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-                text: backend.updateProgress < 0
-                    ? "..."
-                    : Math.round(backend.updateProgress * 100) + " %"
+                text: backend.updateProgress < 0 ? "..." : Math.round(backend.updateProgress * 100) + " %"
             }
         }
 
