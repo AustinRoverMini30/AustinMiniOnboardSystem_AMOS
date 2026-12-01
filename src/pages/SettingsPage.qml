@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -30,7 +31,7 @@ Item {
 
         Rectangle {
             Layout.fillWidth: true
-            height: 72
+            Layout.preferredHeight: 72
             radius: 14
             color: "#13181e"
             border.width: 1
@@ -87,7 +88,7 @@ Item {
 
         Rectangle {
             Layout.fillWidth: true
-            height: 112
+            Layout.preferredHeight: 112
             radius: 14
             color: "#13181e"
             border.width: 1

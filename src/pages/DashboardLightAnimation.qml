@@ -1,7 +1,7 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
-import "../components"
 
 Item {
     id: dashboardLightAnimation
@@ -197,7 +197,7 @@ Item {
             visible: false
             layer.enabled: true
 
-            color: Qt.rgba(haloColor.r, haloColor.g, haloColor.b, 0.12)
+            color: Qt.rgba(dashboardLightAnimation.haloColor.r, dashboardLightAnimation.haloColor.g, dashboardLightAnimation.haloColor.b, 0.12)
         }
 
         MultiEffect {
@@ -220,7 +220,7 @@ Item {
             visible: false
             layer.enabled: true
 
-            color: Qt.rgba(haloColor.r, haloColor.g, haloColor.b, 0.2)
+            color: Qt.rgba(dashboardLightAnimation.haloColor.r, dashboardLightAnimation.haloColor.g, dashboardLightAnimation.haloColor.b, 0.2)
         }
 
         MultiEffect {
@@ -239,7 +239,7 @@ Item {
             width: Math.max(1, lampRectangle.width * dashboardLightAnimation.futuristicProgress)
             height: lampRectangle.height + 26
             radius: height / 2
-            color: haloColor
+            color: dashboardLightAnimation.haloColor
             visible: false
             layer.enabled: true
         }
@@ -262,7 +262,7 @@ Item {
             width: lampRectangle.width * dashboardLightAnimation.gaugeFillState(dashboardLightAnimation.colorCyclePhase).completedCycles * dashboardLightAnimation.gaugeFillBeamWidth
             height: lampRectangle.height + 26
             radius: height / 2
-            color: haloColor
+            color: dashboardLightAnimation.haloColor
             visible: false
             layer.enabled: true
         }
@@ -284,7 +284,7 @@ Item {
             width: lampRectangle.width * Math.max(0, Math.min(1, (dashboardLightAnimation.colorCyclePhase - 0.5) * 2))
             height: lampRectangle.height + 26
             radius: height / 2
-            color: haloColor
+            color: dashboardLightAnimation.haloColor
             visible: false
             layer.enabled: true
         }
@@ -306,7 +306,7 @@ Item {
             width: lampRectangle.width * (dashboardLightAnimation.animationMode === 4 ? dashboardLightAnimation.gaugeFillBeamWidth : dashboardLightAnimation.animationMode === 5 && dashboardLightAnimation.colorCyclePhase >= 0.5 ? 0.04 : 0.12)
             height: lampRectangle.height + 26
             radius: height / 2
-            color: Qt.rgba(haloColor.r, haloColor.g, haloColor.b, 0.85)
+            color: Qt.rgba(dashboardLightAnimation.haloColor.r, dashboardLightAnimation.haloColor.g, dashboardLightAnimation.haloColor.b, 0.85)
             visible: false
             layer.enabled: true
         }
@@ -329,7 +329,7 @@ Item {
             width: lampRectangle.width * (dashboardLightAnimation.animationMode === 5 && dashboardLightAnimation.colorCyclePhase >= 0.5 ? 0.04 : 0.12)
             height: lampRectangle.height + 26
             radius: height / 2
-            color: Qt.rgba(haloColor.r, haloColor.g, haloColor.b, 0.85)
+            color: Qt.rgba(dashboardLightAnimation.haloColor.r, dashboardLightAnimation.haloColor.g, dashboardLightAnimation.haloColor.b, 0.85)
             visible: false
             layer.enabled: true
         }
