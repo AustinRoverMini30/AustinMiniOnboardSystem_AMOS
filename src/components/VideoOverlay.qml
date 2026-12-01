@@ -3,6 +3,7 @@ import QtMultimedia
 
 Rectangle {
     id: overlay
+    signal playbackFinished()
     property bool holdLastFrame: false
     property int timeout: 0
     property int fadeDuration: 400
@@ -37,8 +38,9 @@ Rectangle {
         audioOutput: AudioOutput {}
 
         function freeze() {
-            position = Math.max(0, duration - 100);
-            pause();
+            position = Math.max(0, duration - 100)
+            pause()
+            overlay.playbackFinished()
         }
 
         onPositionChanged: {
@@ -47,15 +49,17 @@ Rectangle {
         }
         onMediaStatusChanged: {
             if (mediaStatus === MediaPlayer.EndOfMedia) {
-                if (overlay.holdLastFrame)
-                    freeze();
-                else
-                    overlay.finish();
+                if (overlay.holdLastFrame) freeze()
+                else {
+                    overlay.playbackFinished()
+                    overlay.finish()
+                }
             }
         }
         onErrorOccurred: (error, errorString) => {
-            console.warn("Vidéo :", errorString);
-            overlay.finish();
+            console.warn("Vidéo :", errorString)
+            overlay.playbackFinished()
+            overlay.finish()
         }
     }
 
@@ -65,10 +69,7 @@ Rectangle {
         fillMode: VideoOutput.PreserveAspectCrop
     }
 
-    MouseArea {
-        anchors.fill: parent
-        onClicked: overlay.finish()
-    }
+    MouseArea { anchors.fill: parent; onClicked: overlay.finish() }
 
     Timer {
         id: safety
@@ -83,10 +84,10 @@ Rectangle {
         to: 0
         duration: overlay.fadeDuration
         onFinished: {
-            player.stop();
-            player.source = "";
-            overlay.visible = false;
-            overlay.opacity = 1;
+            player.stop()
+            player.source = ""
+            overlay.visible = false
+            overlay.opacity = 1
         }
     }
 }
