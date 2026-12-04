@@ -43,6 +43,7 @@ ApplicationWindow {
             primaryColor: root.primaryColor
         }
         VoltagePage {}
+        WaterPage {}
         JournalPage {
             primaryColor: root.primaryColor
         }
