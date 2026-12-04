@@ -5,7 +5,6 @@ import "../components"
 Item {
     id: waterPage
     property real waterTemperature: 50
-    property real waterLevel: waterTemperature - 50
     property bool waterMeterAvailable: true
 
     Row {
@@ -17,8 +16,12 @@ Item {
             height: 360
             gaugeSource: "../../assets/cadran_water.png"
             gaugeSource1: "../../assets/cadran_water1.png"
-            value: waterPage.waterLevel
-            maximum: 90
+            value: waterPage.waterTemperature
+            minimum: 50
+            maximum: 140
+            linearNeedleScale: true
+            needleAngleAtMinimum: -58.33
+            needleAngleAtMaximum: -123.07
             failureMode: !waterPage.waterMeterAvailable
         }
 
@@ -33,7 +36,7 @@ Item {
             }
 
             Slider {
-                id: waterLevelSlider
+                id: waterTemperatureSlider
                 anchors.horizontalCenter: parent.horizontalCenter
                 orientation: Qt.Vertical
                 height: 300

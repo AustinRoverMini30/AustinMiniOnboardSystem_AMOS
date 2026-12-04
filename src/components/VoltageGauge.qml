@@ -7,16 +7,28 @@ Item {
     property url gaugeSource1
     property bool failureMode: false
     property real value: 0
+    property real minimum: 0
     property real maximum: 20
     property string unit: "V"
     property real gaugeSize: Math.min(width, height - 20)
+    property bool linearNeedleScale: false
+    property real needleAngleAtMinimum: -40
+    property real needleAngleAtMaximum: -136
 
     function clampedValue() {
-        return Math.max(0, Math.min(value, maximum));
+        return Math.max(minimum, Math.min(value, maximum));
     }
 
     function needleRotation() {
         var clamped = clampedValue();
+        if (linearNeedleScale) {
+            var valueRange = maximum - minimum;
+            if (valueRange <= 0)
+                return needleAngleAtMinimum;
+            return needleAngleAtMinimum
+                    + (clamped - minimum) / valueRange
+                    * (needleAngleAtMaximum - needleAngleAtMinimum);
+        }
         if (clamped <= 10)
             return -40 - clamped / 10 * 5;
         if (clamped <= 11)
